@@ -96,6 +96,4 @@ docker compose ps
 docker compose down
 ```
 
-## الترخيص
 
-هذا المشروع مخصص للتعلم والتطوير الشخصي.
