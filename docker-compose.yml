@@ -1,0 +1,28 @@
+services:
+  proxy:
+    build:
+      context: ./proxy
+    container_name: minipaas-proxy
+    ports:
+      - "${PROXY_PORT:-80}:80"
+    depends_on:
+      - control-plane
+    networks:
+      - minipaas-net
+
+  control-plane:
+    build:
+      context: ./control-plane
+    container_name: minipaas-control-plane
+    env_file:
+      - ./.env
+    ports:
+      - "${PORT:-3000}:${PORT:-3000}"
+    environment:
+      NODE_ENV: development
+    networks:
+      - minipaas-net
+
+networks:
+  minipaas-net:
+    driver: bridge
